@@ -4,7 +4,7 @@
 Summary: A screen manager that supports multiple logins on one terminal
 Name: screen
 Version: 4.1.0
-Release: 0.25.20120314git3c2946%{?dist}
+Release: 0.26.20120314git3c2946%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: http://www.gnu.org/software/screen
@@ -37,6 +37,7 @@ Patch12: screen-fix-term.patch
 Patch13: screen-reattach.patch
 Patch14: screen-STIG-GEN003660.patch
 Patch15: screen-4.1.0-caption-padding.patch
+Patch16: screen-bracketed_paste.patch
 
 %description
 The screen utility allows you to have multiple logins on just one
@@ -65,6 +66,7 @@ support multiple logins on one terminal.
 %patch13 -p2 -b .cannot-reattach
 %patch14 -p2 -b .STIG-GEN003660
 %patch15 -p2 -b .caption-padding
+%patch16 -p2 -b .bracketed-paste
 
 
 %build
@@ -161,7 +163,10 @@ fi
 %endif
 
 %changelog
-* Tue Oct 04 2017 Josef Ridky <jridky@redhat.com> - 4.1.0-0.25.2012314git3c2946
+* Tue Feb 04 2020 Václav Doležal <vdolezal@redhat.com> - 4.1.0-0.26.2012314git3c2946
+- Resolves: #1791793 - backport Bracketed Past Mode support
+
+* Wed Oct 04 2017 Josef Ridky <jridky@redhat.com> - 4.1.0-0.25.2012314git3c2946
 - Resolves: #1423036 - fix issue with coloring when using caption padding
 
 * Thu Jun 30 2016 Petr Hracek <phracek@redhat.com> - 4.1.0-0.24.20120314git3c2946
