@@ -4,7 +4,7 @@
 Summary: A screen manager that supports multiple logins on one terminal
 Name: screen
 Version: 4.1.0
-Release: 0.26.20120314git3c2946%{?dist}
+Release: 0.27.20120314git3c2946%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: http://www.gnu.org/software/screen
@@ -38,6 +38,7 @@ Patch13: screen-reattach.patch
 Patch14: screen-STIG-GEN003660.patch
 Patch15: screen-4.1.0-caption-padding.patch
 Patch16: screen-bracketed_paste.patch
+Patch17: screen-4.1.0-CVE-2021-26937.patch
 
 %description
 The screen utility allows you to have multiple logins on just one
@@ -67,7 +68,7 @@ support multiple logins on one terminal.
 %patch14 -p2 -b .STIG-GEN003660
 %patch15 -p2 -b .caption-padding
 %patch16 -p2 -b .bracketed-paste
-
+%patch17 -p2 -b .CVE-2021-26937
 
 %build
 ./autogen.sh
@@ -163,6 +164,9 @@ fi
 %endif
 
 %changelog
+* Thu Feb 18 2021 Josef Ridky <jridky@redhat.com> - 4.1.0-0.27.2012314git3c2946
+- fix CVE-2021-26937 (#1927063)
+
 * Tue Feb 04 2020 Václav Doležal <vdolezal@redhat.com> - 4.1.0-0.26.2012314git3c2946
 - Resolves: #1791793 - backport Bracketed Past Mode support
 
